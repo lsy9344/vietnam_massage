@@ -2,6 +2,10 @@
 
 이 저장소의 CI와 Cloudflare 배포는 `[self-hosted, Linux, X64, erp-dabi-linux]` 러너에서만 실행한다. `pull_request`가 다른 저장소에서 온 경우에는 작업을 건너뛰어, 외부 기여자의 코드를 사내 러너에서 실행하지 않는다.
 
+2026-10-25부터 외부 기여자의 PR workflow 실행은 저장소 설정에서 매번 승인을 받는다(`all_external_contributors`). 모르는 사람의 PR 실행은 승인하지 않는다. 이 러너는 CI PC(jena-dabi)에 있고, jena CI가 도는 동안(약 25분) 잠시 멈춘다. 그동안 작업은 대기열에서 기다리며, 대기 시간은 job 시간 제한에 들어가지 않는다.
+
+저장소는 공개로 둔다. Vercel Hobby는 비공개 저장소에서 `Co-authored-by`가 붙은 커밋의 배포를 막을 수 있다.
+
 각 작업은 `actions/checkout`의 `clean: true`로 작업 폴더를 비운 뒤 `pnpm install --frozen-lockfile`을 다시 실행한다. pnpm의 콘텐츠 저장소만 다음 경로에 남긴다.
 
 ```text
