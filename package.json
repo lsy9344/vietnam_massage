@@ -9,7 +9,7 @@
     "dev": "next dev",
     "prebuild": "pnpm prisma:generate",
     "build": "next build --webpack",
-    "vercel-build": "prisma generate && next build",
+    "vercel-build": "prisma generate && next build --webpack",
     "cf:build": "CLOUDFLARE_BUILD=1 opennextjs-cloudflare build",
     "cf:preview": "CLOUDFLARE_BUILD=1 opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "CLOUDFLARE_BUILD=1 opennextjs-cloudflare build && opennextjs-cloudflare deploy",

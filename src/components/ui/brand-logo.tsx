@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
+import { DEMO_BRAND_NAME, isDemoMode } from "@/lib/demo-mode";
 import { cn } from "@/lib/utils";
 
-export const BRAND_NAME = "GANGNAM SPA";
+export const BRAND_NAME = isDemoMode() ? DEMO_BRAND_NAME : "GANGNAM SPA";
 
-const MARK_SRC = "/brand/mark.svg";
-const WORDMARK_SRC = "/brand/wordmark.png";
+const MARK_SRC = isDemoMode() ? "/brand/demo-mark.svg" : "/brand/mark.svg";
+const WORDMARK_SRC = isDemoMode() ? "/brand/demo-wordmark.svg" : "/brand/wordmark.png";
 
 /** 로고 심볼(G 테두리, 그릇, 김). label이 없으면 옆 글자나 링크 이름이 대신 말하는 장식이다. */
 export function BrandMark({ label, className }: { label?: string; className?: string }) {

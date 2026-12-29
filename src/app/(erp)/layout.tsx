@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { DemoBanner } from "@/components/demo/demo-banner";
 import { MAIN_CONTENT_ID, SkipLinks } from "@/components/shell/skip-links";
 import { WorkflowDock } from "@/components/shell/workflow-dock";
 import { getAuthorizedAccount } from "@/lib/authorization";
+import { isDemoMode } from "@/lib/demo-mode";
 import { getLocale } from "@/lib/i18n/server";
 import { LocaleProvider } from "@/lib/i18n/client";
 
@@ -20,6 +22,7 @@ export default async function ErpLayout({ children }: Readonly<{ children: React
   return (
     <LocaleProvider locale={locale}>
       <SkipLinks locale={locale} role={account.role} />
+      {isDemoMode() ? <DemoBanner locale={locale} role={account.role} /> : null}
       <main className="erp-main bg-background text-foreground" id={MAIN_CONTENT_ID} tabIndex={-1}>
         {children}
       </main>

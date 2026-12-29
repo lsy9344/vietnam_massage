@@ -1,6 +1,8 @@
+import { DemoBanner } from "@/components/demo/demo-banner";
 import { ClockCodeDisplay } from "@/components/domain/clock-code-display";
 import { BRAND_NAME, BrandMark } from "@/components/ui/brand-logo";
 import { requireRouteAccess } from "@/lib/authorization";
+import { isDemoMode } from "@/lib/demo-mode";
 import { getServerTranslator } from "@/lib/i18n/server";
 import { getTherapistClockCodeDisplayKeys } from "@/modules/therapists/therapist-clock-code-service";
 
@@ -11,18 +13,21 @@ import { getTherapistClockCodeDisplayKeys } from "@/modules/therapists/therapist
  * 깨우지 않는다). 그래서 이 페이지는 자동 새로고침도 없다.
  */
 export default async function ClockCodePage() {
-  await requireRouteAccess("/clock-code");
+  const account = await requireRouteAccess("/clock-code");
   const { locale, t } = await getServerTranslator();
   const keys = await getTherapistClockCodeDisplayKeys({ now: new Date() });
 
   return (
-    <main className="fullscreen grid min-h-screen place-items-center bg-background px-6 py-6 text-foreground">
-      <div className="grid place-items-center gap-6">
-        <BrandMark className="w-20 shrink-0" label={BRAND_NAME} />
-        <h1 className="text-[32px] font-black leading-none">{t("nav.item.clockCode")}</h1>
-        <ClockCodeDisplay keys={keys} locale={locale} size="full" />
-        <p className="max-w-md text-base font-semibold text-muted">{t("clockCode.pageDescription")}</p>
-      </div>
-    </main>
+    <>
+      {isDemoMode() ? <DemoBanner locale={locale} role={account.role} /> : null}
+      <main className="fullscreen grid min-h-screen place-items-center bg-background px-6 py-6 text-foreground">
+        <div className="grid place-items-center gap-6">
+          <BrandMark className="w-20 shrink-0" label={BRAND_NAME} />
+          <h1 className="text-[32px] font-black leading-none">{t("nav.item.clockCode")}</h1>
+          <ClockCodeDisplay keys={keys} locale={locale} size="full" />
+          <p className="max-w-md text-base font-semibold text-muted">{t("clockCode.pageDescription")}</p>
+        </div>
+      </main>
+    </>
   );
 }

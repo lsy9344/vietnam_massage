@@ -2,6 +2,7 @@ import { hash, verify } from "@/lib/password-hash";
 import { prisma } from "@/lib/prisma";
 import { SAFE_AUTH_ERROR_MESSAGE } from "@/lib/auth-messages";
 import type { Role } from "@/lib/authorization";
+import { isProtectedDemoAccountId } from "@/lib/demo-mode";
 import { recordAuditEvent } from "@/modules/audit/audit-service";
 import type { AuditJsonSnapshot } from "@/modules/audit/audit-event";
 import { linkUserAccountToEmployeeSchema } from "@/modules/masters/employee-schema";
@@ -285,7 +286,9 @@ export async function authenticateAccount(identity: string, secret: string) {
 
   const passwordMatches = await verifyPassword(account.passwordHash, secret);
   if (!passwordMatches) {
-    await recordFailedLogin(account.id, identity);
+    if (!isProtectedDemoAccountId(account.accountId)) {
+      await recordFailedLogin(account.id, identity);
+    }
     return null;
   }
 
@@ -388,6 +391,9 @@ export async function changeOwnPassword(input: ChangeOwnPasswordInput) {
   if (!account) {
     throw new AccountDomainError("계정을 찾을 수 없습니다.", "ACCOUNT_NOT_FOUND");
   }
+  if (isProtectedDemoAccountId(account.accountId)) {
+    throw new AccountDomainError("데모 체험용 계정의 비밀번호와 상태는 변경할 수 없습니다.", "DEMO_ACCOUNT_PROTECTED");
+  }
 
   const matches = await verifyPassword(account.passwordHash, input.currentSecret);
   if (!matches) {
@@ -475,6 +481,10 @@ export async function linkUserAccountToEmployee(input: LinkUserAccountToEmployee
       return created;
     }
 
+    if (existing && isProtectedDemoAccountId(existing.accountId)) {
+      throw new AccountDomainError("데모 체험용 계정의 비밀번호와 상태는 변경할 수 없습니다.", "DEMO_ACCOUNT_PROTECTED");
+    }
+
     const before = accountAuditSnapshot(existing);
     const passwordHash = parsed.data.initialSecret ? await hashPassword(parsed.data.initialSecret) : existing.passwordHash;
     const updated = await tx.userAccount.update({
@@ -519,6 +529,9 @@ export async function deactivateUserAccount(input: { actorId: string; userAccoun
     const current = await tx.userAccount.findUnique({ where: { id: input.userAccountId } });
     if (!current) {
       throw new AccountDomainError("계정을 찾을 수 없습니다.", "ACCOUNT_NOT_FOUND");
+    }
+    if (isProtectedDemoAccountId(current.accountId)) {
+      throw new AccountDomainError("데모 체험용 계정의 비밀번호와 상태는 변경할 수 없습니다.", "DEMO_ACCOUNT_PROTECTED");
     }
     if (!current.isActive) {
       return current;
@@ -657,6 +670,9 @@ export async function resetTherapistAccountPassword(input: ResetTherapistAccount
     const current = await tx.userAccount.findUnique({ where: { id: input.userAccountId } });
     if (!current) {
       throw new AccountDomainError("계정을 찾을 수 없습니다.", "ACCOUNT_NOT_FOUND");
+    }
+    if (isProtectedDemoAccountId(current.accountId)) {
+      throw new AccountDomainError("데모 체험용 계정의 비밀번호와 상태는 변경할 수 없습니다.", "DEMO_ACCOUNT_PROTECTED");
     }
     if (current.role !== "therapist") {
       throw new AccountDomainError(

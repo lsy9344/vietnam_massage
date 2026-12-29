@@ -2,5 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["sin1"],
   "framework": "nextjs",
-  "buildCommand": "pnpm run vercel-build"
+  "buildCommand": "pnpm run vercel-build",
+  "crons": [
+    {
+      "path": "/api/demo/reset",
+      "schedule": "0 20 * * *"
+    }
+  ]
 }

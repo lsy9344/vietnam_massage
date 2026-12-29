@@ -129,7 +129,8 @@ const DOMAIN_ERROR_VI: Record<string, string> = {
   THERAPIST_REQUEST_ALREADY_RESOLVED: "Đơn này đã được xử lý.",
   THERAPIST_REQUEST_EXPIRED: "Đơn này đã quá hạn xử lý.",
   THERAPIST_REQUEST_KIND_NOT_SUPPORTED: "Loại đơn này chưa được hỗ trợ.",
-  THERAPIST_REQUEST_REJECTION_REASON_REQUIRED: "Vui lòng nhập lý do từ chối."
+  THERAPIST_REQUEST_REJECTION_REASON_REQUIRED: "Vui lòng nhập lý do từ chối.",
+  DEMO_ACCOUNT_PROTECTED: "Không thể thay đổi mật khẩu hoặc trạng thái của tài khoản demo."
 };
 
 /**

@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { DemoBanner } from "@/components/demo/demo-banner";
 import { ClockCodeDisplay } from "@/components/domain/clock-code-display";
 import { RoomFloorPlan } from "@/components/domain/room-floor-plan";
 import { RoomStatusRefresh, RoomStatusRefreshController } from "@/components/domain/room-status-refresh-controller";
 import { BRAND_NAME, BrandMark } from "@/components/ui/brand-logo";
 import { canAccessRoute, requireRouteAccess } from "@/lib/authorization";
+import { isDemoMode } from "@/lib/demo-mode";
 import { clampDateToOperatingMonth, selectedOperatingMonthFor } from "@/lib/operating-date";
 import { getServerTranslator } from "@/lib/i18n/server";
 import { operatingMonthStatusLabel } from "@/lib/i18n/codes";
@@ -60,6 +62,7 @@ export default async function TvPage({ searchParams }: { searchParams: Promise<T
 
   return (
     <RoomStatusRefresh lastUpdatedAt={lastUpdatedAt} locale={locale}>
+      {isDemoMode() ? <DemoBanner locale={locale} role={account.role} /> : null}
       <main className="fullscreen floor-plan-tv-screen flex min-h-screen flex-col bg-background px-5 py-5 text-foreground lg:px-8 lg:py-6">
         <header className="mb-5 flex flex-wrap items-end justify-between gap-5 border-b border-border pb-4">
           <div className="flex items-center gap-5">

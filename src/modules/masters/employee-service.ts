@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { isProtectedDemoAccountId } from "@/lib/demo-mode";
 import { businessTodayServiceDateFromActiveSlots } from "@/lib/operating-date";
 import { listAssignedServiceCallsForEmployeeFromDate } from "@/modules/calls/assigned-service-call-query";
 import { startTimeOrder } from "@/modules/calls/start-time-order";
@@ -517,6 +518,9 @@ export async function updateEmployeeProfile(input: UpdateEmployeeProfileInput) {
     // Tolerated read: legacy rows with non-standard enum values must still be editable;
     // the written values always come from the validated input, so the write normalizes them.
     const currentRecord = await findEmployeeOrThrow(tx, parsed.data.employeeId);
+    if (isProtectedDemoAccountId(currentRecord.account?.accountId)) {
+      throw new EmployeeDomainError("데모 체험용 계정의 비밀번호와 상태는 변경할 수 없습니다.", "DEMO_ACCOUNT_PROTECTED");
+    }
     const before = toDto(currentRecord, { tolerateInvalidEnums: true });
 
     if (parsed.data.staffCode !== before.staffCode) {
@@ -629,6 +633,9 @@ export async function deactivateEmployee(input: DeactivateEmployeeInput) {
 
   return runInTransaction(client, async (tx) => {
     const currentRecord = await findEmployeeOrThrow(tx, parsed.data.employeeId);
+    if (isProtectedDemoAccountId(currentRecord.account?.accountId)) {
+      throw new EmployeeDomainError("데모 체험용 계정의 비밀번호와 상태는 변경할 수 없습니다.", "DEMO_ACCOUNT_PROTECTED");
+    }
     const before = toDto(currentRecord, { tolerateInvalidEnums: true });
     if (!before.isActive) {
       return before;

@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { validateSignIn, type SignInField } from "@/app/(auth)/sign-in/sign-in-validation";
 import { Button } from "@/components/ui/button";
 import { inputFieldClassName } from "@/components/ui/input-field";
+import { isDemoMode } from "@/lib/demo-mode";
 import type { MessageKey } from "@/lib/i18n";
 import { localeCookieAssignment, signInLocaleFor } from "@/lib/i18n/config";
 import { useT } from "@/lib/i18n/client";
@@ -57,9 +58,11 @@ export function SignInForm() {
       return;
     }
 
-    // Therapist는 로그인하면 바로 베트남어로 시작한다(signInLocaleFor). 첫 화면을 그리기 전에 쿠키를 바꾼다.
-    const signInLocale = signInLocaleFor((await getSession())?.user?.role);
-    if (signInLocale) document.cookie = localeCookieAssignment(signInLocale);
+    // Therapist는 로그인하면 바로 베트남어로 시작한다(signInLocaleFor). 데모 모드에서는 체험자가 고른 언어를 유지한다.
+    if (!isDemoMode()) {
+      const signInLocale = signInLocaleFor((await getSession())?.user?.role);
+      if (signInLocale) document.cookie = localeCookieAssignment(signInLocale);
+    }
 
     router.replace(result.url ?? callbackUrl);
     router.refresh();

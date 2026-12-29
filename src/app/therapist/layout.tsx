@@ -1,9 +1,12 @@
 import { Suspense } from "react";
+import { DemoBanner } from "@/components/demo/demo-banner";
 import { TherapistSkipLinks, THERAPIST_MAIN_CONTENT_ID } from "@/components/therapist/therapist-skip-links";
 import { TherapistTabBar } from "@/components/therapist/therapist-tab-bar";
+import { isDemoMode } from "@/lib/demo-mode";
 import { getLocale } from "@/lib/i18n/server";
 import { LocaleProvider } from "@/lib/i18n/client";
 import { requireTherapistAccess } from "@/app/therapist/require-therapist-access";
+import { getTherapistClockCodeDisplayKeys } from "@/modules/therapists/therapist-clock-code-service";
 import { countUnreadTherapistNotices } from "@/modules/therapists/therapist-notice-service";
 
 /**
@@ -24,11 +27,16 @@ import { countUnreadTherapistNotices } from "@/modules/therapists/therapist-noti
 export default async function TherapistLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { employeeId } = await requireTherapistAccess({ allowPasswordChangeRequired: true });
   const locale = await getLocale();
-  const noticeUnreadCount = await countUnreadTherapistNotices(employeeId);
+  const demoMode = isDemoMode();
+  const [noticeUnreadCount, clockCodeKeys] = await Promise.all([
+    countUnreadTherapistNotices(employeeId),
+    demoMode ? getTherapistClockCodeDisplayKeys({ now: new Date() }) : Promise.resolve(null)
+  ]);
 
   return (
     <LocaleProvider locale={locale}>
       <TherapistSkipLinks locale={locale} />
+      {demoMode ? <DemoBanner clockCodeKeys={clockCodeKeys} locale={locale} role="therapist" /> : null}
       <main className="therapist-main bg-background text-foreground" id={THERAPIST_MAIN_CONTENT_ID} tabIndex={-1}>
         {children}
       </main>
