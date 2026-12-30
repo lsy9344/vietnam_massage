@@ -39,6 +39,7 @@ vercel project rm lotus-spa-erp-demo --yes
 rm -rf .vercel
 
 # 4) Git 데모 브랜치 삭제 (선택 — 코드 기록을 남기고 싶으면 생략)
+#    주의: 상세페이지 소스(output/marketing/landing-uiux)도 이 브랜치에 있다. 지우기 전에 다른 브랜치로 옮긴다.
 git checkout preview/1018-ledger-counter-ux
 git branch -D demo/cold-email-sandbox
 git push origin --delete demo/cold-email-sandbox
