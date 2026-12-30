@@ -54,3 +54,15 @@ export function floorPaths(floor = 3) {
   const walls = lines(rect([4, 4, 1157, 392]), 2.5) + lines(partitions, 2);
   return { walls, lift: lines(rect(lift), 1.5) + lines(chevrons, 0.8) };
 }
+
+/** 볼펜으로 덧칠해 가린 한 칸: 떼지 않고 좌우로 오가며 글자 한 줄을 덮는다. seed마다 손이 다르다. */
+export function scribble(seed) {
+  const rand = seededRandom(seed * 97);
+  const by = (amount) => (rand() - 0.5) * amount;
+  let d = `M${(4 + by(4)).toFixed(1)} 4`;
+  for (let pass = 1; pass < 8; pass += 1) {
+    const y = 4 + pass * 2.2;
+    d += `Q${(62 + by(40)).toFixed(1)} ${(y - 2 + by(3)).toFixed(1)} ${((pass % 2 ? 120 : 4) + by(7)).toFixed(1)} ${(y + by(1.6)).toFixed(1)}`;
+  }
+  return `<svg class="scribble" viewBox="0 0 124 24" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
+}

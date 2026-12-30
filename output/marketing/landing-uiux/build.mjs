@@ -16,10 +16,10 @@ const missing = [
   !config.siteUrl && "siteUrl: 페이지를 올릴 주소. 비어 있으면 문자·Zalo에서 미리보기 그림이 뜨지 않습니다.",
   !config.zalo && !config.phone && !config.email && "zalo, phone, email: 하나 이상 있어야 문의를 받을 수 있습니다."
 ].filter(Boolean);
-if (missing.length) {
-  console.log(`비어 있는 값 (site.config.json)\n- ${missing.join("\n- ")}`);
-  if (release) process.exit(1);
-}
+// 비어 있어도 만들 수 있는 값
+const optional = ["vi", "ko"].filter((lang) => !config.sender[lang]).map((lang) => `sender.${lang}: 누가 보냈는지 한 줄. 비어 있으면 그 줄 없이 나옵니다(배포는 됩니다).`);
+if (missing.length || optional.length) console.log(`비어 있는 값 (site.config.json)\n- ${[...missing, ...optional].join("\n- ")}`);
+if (missing.length && release) process.exit(1);
 
 const cut = readFileSync(join(here, "media/fonts/pretendard.txt"), "utf8");
 const newLetters = [...new Set(JSON.stringify(ko))].filter((letter) => /[\uac00-\ud7a3]/.test(letter) && !cut.includes(letter));
@@ -32,7 +32,7 @@ function webpSize(file) {
   return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
 }
 
-const images = ["ktv-4", "ktv-today", "ktv-pay", "settle", "month", "month-w", "ledger-m", "ledger-w", "tv-m", "tv-w", "poster"];
+const images = ["ktv-4", "month", "ledger-w", "poster"];
 const weights = [400, 600, 800];
 const koreanFaces = weights.map((weight) =>
   `@font-face { font-family: "Pretendard Cut"; src: url(media/fonts/pretendard-${weight}.woff2) format("woff2"); font-weight: ${weight}; font-display: swap; }`).join("\n");

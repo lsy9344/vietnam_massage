@@ -8,7 +8,13 @@ const SIDES = [
   [5.4, 27.6, 27.4, 4.8] // 대각선
 ];
 
-/** 볼펜으로 그은 것처럼 끝점과 가운데를 조금 흔든다. 같은 seed면 늘 같은 그림이다. */
+/** 손의 흔들림. 같은 seed면 늘 같은 손이다. */
+function hand(seed) {
+  let value = (seed * 48271) % 2147483647;
+  return () => (value = (value * 16807) % 2147483647) / 2147483647;
+}
+
+/** 볼펜으로 그은 것처럼 끝점과 가운데를 조금 흔든다. */
 function stroke([x1, y1, x2, y2], random) {
   const shake = (value, by) => (value + (random() - 0.5) * by).toFixed(1);
   return `M${shake(x1, 1.4)} ${shake(y1, 1.6)}Q${shake((x1 + x2) / 2, 2)} ${shake((y1 + y2) / 2, 2)} ${shake(x2, 1.4)} ${shake(y2, 1.6)}`;
@@ -20,8 +26,7 @@ function stroke([x1, y1, x2, y2], random) {
  * growing: 마지막 획 밑에 빨간 점선을 깔아 둔다. 획이 자라면서 점선을 덮는다(체험에서 쓴다).
  */
 export function tally(count, { seed = 1, missing = false, growing = false, className = "" } = {}) {
-  let value = (seed * 48271) % 2147483647;
-  const random = () => (value = (value * 16807) % 2147483647) / 2147483647;
+  const random = hand(seed);
   const gap = (d) => `<path class="gap" d="${d}"/>`;
   const squares = [];
   for (let left = count; left > 0; left -= 5) {
@@ -34,3 +39,6 @@ export function tally(count, { seed = 1, missing = false, growing = false, class
   }
   return `<span class="tally ${className}" aria-hidden="true">${squares.join("")}</span>`;
 }
+
+/** 장부에서 이름을 지울 때 긋는 선: 긋고, 떼지 않고 되돌아왔다가, 다시 긋고 나가는 한 획. 이름의 폭에 맞춰 늘어난다. */
+export const strike = '<svg class="strike" viewBox="0 0 220 42" preserveAspectRatio="none" aria-hidden="true"><path d="M1 21.6C52 13.4 130 7.6 212.6 3.4C205 7.8 150 16 98 21.4C62 25 27 27.6 17 32.2C10.8 35.4 21 37.6 33 36.8C88 33 134 31.8 178 26.4C198 23.8 215 20.6 230 16.4"/></svg>';

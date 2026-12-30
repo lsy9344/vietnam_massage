@@ -3,8 +3,10 @@
   "brandIsWorkingTitle": true,
   "siteUrl": "https://phan-mem-quan-massage.vercel.app/",
   "demoUrl": "https://lotus-spa-erp-demo.vercel.app",
+  "demoName": "Lotus Spa",
   "zalo": "",
   "phone": "",
   "email": "",
-  "price": { "vi": "", "ko": "" }
+  "price": { "vi": "", "ko": "" },
+  "sender": { "vi": "", "ko": "" }
 }

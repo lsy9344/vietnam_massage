@@ -5,65 +5,73 @@ export default {
   lang: "vi",
   other: { lang: "ko", label: "한국어", href: "ko/" },
   title: "phần mềm quản lý quán massage",
-  description: "Phần mềm quản lý cho quán massage 10–50 KTV. Quầy ghi một dòng; KTV, TV ở quán và chủ quán cùng thấy dòng đó. Vào dùng thử ngay, không cần đăng ký.",
+  description: "Phần mềm quản lý cho quán massage 10–50 KTV. Quầy ghi một dòng; anh/chị, KTV và TV ở quán cùng thấy dòng đó. Xem quán mẫu ngay, không cần đăng ký.",
   skip: "Đến phần ghi thử",
 
-  tryNow: "Vào dùng thử ngay",
+  // 이 말이 붙은 버튼은 모두 견본 매장의 사장 화면으로 간다
+  tryNow: "Xem quán mẫu",
   askPrice: "Hỏi giá",
 
   hero: {
     to: "Gửi quán",
-    who: "Phần mềm cho quán massage <span class=\"keep\">10–50 KTV</span>",
     // [앞말, 수, 뒷말]
     claim: [["KTV nói ", 4, " tua"], ["Sổ ghi ", 3, " tua"]],
     ask: "Tính theo ai?",
-    sub: "Quầy ghi một dòng. KTV, TV ở quán và anh/chị cùng thấy dòng đó.",
-    note: "Không cần đăng ký, không cài app.",
+    sub: "Phần mềm cho quán massage <span class=\"keep\">10–50 KTV.</span> Quầy ghi một dòng là anh/chị, KTV và cả TV ở quán cùng thấy.",
+    note: "Vào thẳng vai chủ quán của quán mẫu {demoName}. Không cần <span class=\"keep\">đăng ký,</span> không cài app.",
+    // 늘 보이고 그 자리에서 펼쳐진다
+    why: {
+      ask: "Vì sao tôi nhận được tin này?",
+      p: "Từ thông tin quán đăng công khai trên Google Maps, trang web của quán hoặc Trang Vàng. Không muốn nhận tin nữa thì nhắn “DỪNG”, chúng tôi xóa số và không liên hệ lại."
+    },
     time: "22:05",
-    scene: "Linh tự mở điện thoại xem",
+    scene: "KTV Linh tự mở máy xem, đúng 4\u00a0tua",
     alt: "Màn hình điện thoại của Linh: đã làm hôm nay 4 ca, thu nhập ca hôm nay dự kiến 480.000 VND, bên dưới là danh sách ca trong ngày."
   },
 
   film: {
-    h2: "Sáu câu cả quán hỏi suốt ngày",
-    lead: "Phim 37 giây, không lời, số liệu minh họa. Bấm một câu để xem đúng đoạn đó.",
+    h2: "Xem màn hình thật trong 37\u00a0giây",
+    lead: "Phim không lời, số liệu minh họa. Bấm câu nào, phim chạy từ câu đó.",
     about: "Phim 37 giây không lời: sáu câu hỏi trong quán lần lượt được trả lời trên màn hình phần mềm.",
-    music: "Nhạc: “Horizons”, JMHBM (Beat Mekanik), CC BY 4.0, đã chỉnh sửa.",
+    // 영상에는 여섯 질문이 나오지만, 체험에서 해 보지 않은 셋만 적는다. 시각은 site.js의 film.asks에 같은 순서로 있다
     lines: [
-      ["KTV nào đang rảnh?", "Linh"],
-      ["Phòng nào trống?", "301"],
       ["Còn mấy phút?", "20 phút"],
       ["Đã thanh toán chưa?", "Rồi"],
-      ["Em được mấy tua rồi?", "4 tua"],
       ["Tháng này lời bao nhiêu?", "86,4 triệu"]
     ],
     play: "Phát phim",
     pause: "Tạm dừng",
     sound: "Xem có tiếng",
     mute: "Tắt tiếng",
-    again: "Xem lại"
+    again: "Xem lại",
+    // 곡의 이용 조건(CC BY 4.0)이다. 소리가 켜져 있는 동안 영상 위쪽에 보인다
+    music: "Nhạc: “Horizons”, JMHBM (Beat Mekanik), CC BY 4.0, đã chỉnh sửa."
   },
 
   demo: {
     h2: "Anh/chị ghi thử tua thứ tư",
-    lead: "Linh đã làm 3 tua. 21:00, anh Minh bước vào, chọn gói 60 phút. Anh/chị đang đứng quầy.",
+    lead: "Linh đã làm 3 tua. 21:00, anh Minh bước vào, chọn gói 60 phút.",
     book: "Sổ hôm nay",
+    bookOf: "Sổ hôm nay của {shop}",
     who: "Linh",
     tua: "{n} tua",
     guest: "Anh Minh",
     course: "A 60 phút",
     cols: { time: "Giờ", guest: "Khách", course: "Gói" },
     fields: { ktv: "KTV", room: "Phòng", pay: "Thanh toán" },
+    // 단계마다 제목(ask)과 안내(say)가 있다. 틀리면 no, 맞으면 yes가 안내 자리에 들어간다
     ktv: {
-      ask: "KTV nào đang rảnh?",
+      ask: "Chọn KTV đang rảnh",
+      say: "Cần trống 60\u00a0phút, từ 21:00.",
       people: [
-        { name: "Mai", done: "Hoàn thành 3, đặt trước 1", state: "use", label: "Đang sử dụng", time: "Dự kiến xong 21:25", no: "Mai đang làm ở phòng 303, khoảng 21:25 mới xong." },
+        { name: "Mai", done: "Hoàn thành 3, đặt trước 1", state: "use", label: "Đang làm", time: "Dự kiến xong 21:25", no: "Mai đang làm ở phòng 303, khoảng 21:25 mới xong." },
         { name: "Thảo", done: "Hoàn thành 2, đặt trước 2", state: "soon", label: "Sắp có hẹn", time: "Hẹn 21:15 (còn 15 phút)", no: "Thảo có khách hẹn 21:15, không kịp gói 60 phút." },
-        { name: "Linh", done: "Hoàn thành 3, đặt trước 1", state: "free", label: "Rảnh ngay", time: "~22:20 (80 phút)" }
+        { name: "Linh", done: "Hoàn thành 3, đặt trước 0", state: "free", label: "Rảnh ngay", time: "Đến khi đóng cửa" }
       ]
     },
     room: {
-      ask: "Phòng nào trống?",
+      ask: "Chọn phòng trống",
+      say: "Đã ghi Linh vào dòng 21:00.",
       lift: "Thang máy",
       hall: "Hành lang",
       use: "Đang sử dụng",
@@ -72,122 +80,129 @@ export default {
       left: "còn {n} phút",
       no303: "Phòng 303 đang có khách, còn 25 phút nữa.",
       no302: "Phòng 302 đang dọn, chưa vào được.",
-      yes: "Xong. TV ở quầy đổi theo, Linh mở điện thoại cũng thấy."
+      yes: "Đã ghi. TV, máy Linh và máy anh/chị đều có dòng này."
     },
-    pay: { ask: "Khách trả bằng gì?", unpaid: "Chưa xác nhận", paid: "Đã thanh toán", cash: "Tiền mặt", bank: "Chuyển khoản" },
+    pay: { ask: "Khách trả bằng gì?", say: "Đã ghi phòng 301. Ba nơi ở trên đều có dòng này.", cash: "Tiền mặt", bank: "Chuyển khoản" },
     phone: {
-      ask: "Em được mấy tua rồi?",
-      scene: "22:05. Anh Minh về, phòng 301 tự chuyển sang “Đang dọn”. Linh muốn biết:",
+      ask: "Linh hỏi: “Em được mấy tua rồi?”",
+      say: "22:05. Anh Minh về, phòng 301 tự chuyển “Đang\u00a0dọn”.",
+      time: "22:05",
       open: "Chạm để mở máy của Linh",
-      yes: "Linh tự xem được: 4 ca, 480.000 VND.",
-      alt: "Điện thoại của Linh: đã làm hôm nay 4 ca, thu nhập dự kiến 480.000 VND, còn 15 phút tới ca tiếp theo."
+      yes: "Linh tự xem được: 4 tua, 480.000 VND.",
+      alt: "Điện thoại của Linh: đã làm hôm nay 4 ca, thu nhập dự kiến 480.000 VND, hôm nay không còn ca nào."
+    },
+    // 적은 한 줄이 보이는 세 곳. start는 적기 전, room·pay·phone은 그 단계를 누른 뒤, phoneOpen은 휴대전화 단계가 열릴 때(22:05)
+    seen: {
+      h3: "Dòng này hiện ở",
+      at: [
+        ["tv", "TV ở quán", { start: "301 trống", room: "301, Linh, còn 60 phút", phoneOpen: "301 đang dọn" }],
+        ["linh", "Máy Linh", { start: "Chưa có tua mới", room: "21:00, phòng 301", phone: "Hôm nay 4 tua, 480.000" }],
+        ["owner", "Máy anh/chị", { start: "Chưa có dòng mới", room: "Linh, 301, chưa thanh toán", pay: "Linh, 301, {pay}" }]
+      ]
     },
     done: [["Sổ ghi ", 4, " tua"], ["Linh thấy ", 4, " tua"]],
-    doneSay: "Bốn lần bấm, không ai phải chạy đi hỏi ai.",
+    doneSay: "Quầy quên ghi thì Linh mở máy là thấy thiếu, nói luôn trong ngày.",
     again: "Ghi lại từ đầu",
-    note: "Đây là bản rút gọn, số liệu minh họa. Ở phần mềm thật, màn hình TV tự cập nhật mỗi 30 giây."
-  },
-
-  settle: {
-    h2: "Cuối ngày khỏi cộng tay",
-    lead: "Ca nào xong là được cộng vào. Cuối ngày chỉ còn xem lại rồi xác nhận từng người.",
-    cols: { ktv: "KTV", tua: "Tua", pay: "Tiền công" },
-    rows: [["Linh", 4, "480.000"], ["Trang", 5, "600.000"], ["Hà", 4, "480.000"], ["Thảo", 4, "480.000"], ["Ngọc", 5, "600.000"], ["Mai", 4, "480.000"], ["Yến", 3, "360.000"], ["My", 3, "360.000"], ["Vy", 2, "240.000"]],
-    total: ["9 KTV", "34", "4.080.000"],
-    note: "Số liệu minh họa: mỗi ca 120.000 VND.",
-    shot: "Màn hình đối soát cuối ngày trong phần mềm",
-    alt: "Màn hình đối soát cuối ngày: mỗi KTV một dòng, có giờ vào ra, số ca, số tiền và trạng thái xác nhận. Linh 4 ca, 480.000 VND.",
-    change: {
-      h3: "Xác nhận rồi mà sổ bị sửa?",
-      p: "Phần mềm báo phần chênh lệch và yêu cầu xác nhận lại. Xác nhận lại hay hủy đều phải ghi lý do.",
-      rows: [["Đã xác nhận", 4, "480.000"], ["Sổ bây giờ", 3, "360.000"]],
-      gap: ["Chênh lệch", "−1", "−120.000"]
-    }
+    note: "Đây là bản rút gọn, số liệu minh họa. Ở phần mềm thật, TV ở quán tự cập nhật mỗi 30 giây."
   },
 
   owner: {
     h2: "Chủ không ở quán vẫn nắm được",
-    go: "Vào vai chủ quán",
-    alt: "Báo cáo tháng trên điện thoại: tổng thanh toán 251.300.000 VND, lợi nhuận ròng 86.400.000 VND.",
-    profit: { h3: "Tháng này lời bao nhiêu", p: "Tiền khách đã trả, trừ chi phí ngày và chi phí tháng. Chưa chốt tháng vẫn xem được." },
+    lead: "Xong tua là tiền công tự cộng. Cuối ngày chỉ còn xem lại rồi xác nhận.",
+    // 체험에서 적은 바로 그 21:00 줄이 나중에 고쳐진다. 첫 화면의 “4콜 / 3콜”이 여기서 풀린다
     trace: {
-      h3: "Ai sửa sổ, sửa lúc nào",
-      p: "Đổi KTV, giảm giá, thanh toán hay giờ vào, giờ ra đều để lại dấu. Không có nút xóa.",
-      time: "29/12/2026 22:41",
+      h3: "Linh nói 4 tua, sổ ghi 3. Vì\u00a0sao?",
+      say: "Lúc xác nhận vẫn là 4. Đến 23:41, lễ tân Hoa đổi KTV của dòng 21:00.",
+      from: "Linh",
+      to: "Vy",
+      swap: ", đổi thành ",
+      time: "23:41",
       who: "Lễ tân Hoa",
-      from: "Đã thanh toán",
-      to: "Chưa xác nhận",
-      arrow: "đổi thành"
+      cols: ["KTV", "Xác nhận", "Bây giờ", "Chênh lệch"],
+      // [이름, 확정한 콜, 지금 장부의 콜, 차이]
+      rows: [["Linh", 4, 3, "−120.000"], ["Thảo", 4, 4, "0"], ["Yến", 3, 3, "0"], ["Vy", 2, 3, "+120.000"]],
+      total: ["Cộng", 13, 13, "0"],
+      note: "Số liệu minh họa, mỗi tua 120.000 VND.",
+      p: ["Tổng vẫn 13 tua, nhìn tổng thì không biết. Phần mềm báo chênh lệch của từng người và yêu cầu xác nhận lại.", "Khỏi phải tin lời ai. Đổi KTV, giảm giá, thanh toán, giờ vào ra đều để lại dấu, không có nút xóa."]
     },
-    lock: {
-      h3: "Tháng đã khóa sổ",
-      p: "Muốn mở lại phải là quản trị viên và phải ghi lý do. Bản đã chốt trước đó vẫn còn."
+    month: {
+      h3: "Giữa tháng đã biết lời bao nhiêu",
+      p: "Đã khóa sổ thì muốn mở lại phải ghi lý do.",
+      rows: [["Khách đã trả", "", "251.300.000"], ["Chi phí ngày", "chi tiêu, tiền công KTV, thưởng ngày", "−152.900.000"], ["Chi phí tháng", "thưởng tháng, phụ cấp đủ công", "−12.000.000"]],
+      total: ["Còn lời", "86.400.000"],
+      note: "Số liệu minh họa, đơn vị VND.",
+      alt: "Báo cáo tháng trên điện thoại: tổng thanh toán 251.300.000 VND, lợi nhuận ròng 86.400.000 VND."
     }
   },
 
   roles: {
     h2: "Một cuốn sổ, mỗi người xem phần của mình",
+    lead: "Mỗi tài khoản thấy dòng 21:00 một khác.",
+    // 같은 줄을 세 사람이 본 모습. null은 가린 칸이고, hidden은 읽어 주는 프로그램과 범례가 쓰는 말이다
+    who: ["Anh/chị", "Quầy", "KTV"],
+    line: ["Dòng 21:00", "21:00, Anh Minh, A 60\u00a0phút, phòng\u00a0301"],
+    rows: [
+      ["SĐT khách", "<span class=\"tel\"><span>09xx xxx </span></span>345", "<span class=\"tel\"><span>09xx xxx </span></span>345", null],
+      ["Giá gói", "450.000", "450.000", null],
+      ["Ai sửa, lúc nào", "Hoa, 23:41", null, null]
+    ],
+    hidden: "không thấy",
     desk: {
       name: "Quầy",
-      p: "Chọn giờ và gói là thấy ngay KTV nào nhận được, còn mấy chỗ. Phòng trùng giờ hoặc ca trước chưa xong thì dòng đó hiện cảnh báo.",
-      go: "Vào vai lễ tân",
-      alt: "Sổ ở quầy lúc 14:00: anh Minh, gói A 60 phút, KTV Linh, phòng 301, chưa xác nhận thanh toán."
+      p: "Phòng trùng giờ hoặc tua trước chưa xong thì dòng đó hiện cảnh báo.",
+      go: "Vào vai lễ tân"
     },
     ktv: {
       name: "KTV",
-      p: "Xem ca hôm nay và 7 ngày tới, ở phòng nào, khách dặn gì. Không thấy số điện thoại khách, giá gói hay ca của người khác. Chấm công bằng mã 4 số ở quầy, mã đổi mỗi phút.",
-      go: "Vào vai KTV",
-      alt: "Điện thoại của KTV: bốn ca hôm nay, mỗi ca 120.000 VND, tổng 480.000 VND."
+      p: "Chỉ thấy tua của mình, hôm nay và 7\u00a0ngày tới. Chấm công bằng mã 4 số ở quầy, mã đổi mỗi phút.",
+      go: "Vào vai KTV"
     },
-    hall: {
-      name: "Màn hình TV",
-      p: "Phòng nào có khách, còn mấy phút, phòng nào đang dọn. Cả quán nhìn lên là biết.",
-      alt: "Màn hình TV vẽ sơ đồ từng tầng, mỗi phòng ghi trạng thái và số phút còn lại."
-    },
+    alt: "Sổ ở quầy lúc 14:00: anh Minh, gói A 60 phút, KTV Linh, phòng 301, chưa xác nhận thanh toán.",
     note: "Màn hình thật, số liệu minh họa."
-  },
-
-  start: {
-    h2: "Bắt đầu thế nào",
-    steps: ["Anh/chị nhắn số KTV, số phòng và bảng giá.", "Chúng tôi nhập sẵn tất cả vào phần mềm.", "Tuần đầu vẫn giữ sổ giấy bên cạnh. Khớp rồi hãy bỏ sổ."]
   },
 
   faq: {
     h2: "Còn vài câu hỏi nữa",
     items: [
-      ["Giá bao nhiêu?", "{price}Bản dùng thử thì miễn phí, không cần thẻ hay đăng ký.", "Nhắn cho chúng tôi số KTV và số phòng, chúng tôi gửi báo giá. "],
-      ["Quán đang dùng KiotViet, Sapo rồi thì sao?", "Cứ giữ để bán hàng và xuất hóa đơn. Phần mềm này lo việc trong quán: KTV nào rảnh, phòng nào trống, ai được mấy tua."],
+      ["Đang dùng KiotViet, Sapo thì sao?", "Cứ giữ để bán hàng và xuất hóa đơn. Phần mềm này lo việc trong quán: KTV nào rảnh, phòng nào trống, ai được mấy tua."],
       ["Việc gì phần mềm này không làm?", "Không xuất hóa đơn điện tử, không quản lý kho hay thẻ thành viên, không gửi Zalo hay SMS cho khách, không nối với máy POS. Mấy việc đó quán đang dùng gì thì cứ giữ nguyên."],
       ["Lễ tân lớn tuổi có dùng được không?", "Việc của lễ tân gần giống mấy lần bấm ở phần “ghi thử tua thứ tư”: chọn KTV, chọn phòng, ghi thanh toán. Màn hình có tiếng Việt và tiếng Hàn."],
-      ["Ai xem được số liệu của quán?", "Mỗi người một tài khoản. KTV chỉ thấy ca và tiền công của mình. Lịch sử sửa sổ chỉ quản trị viên xem được."],
-      ["Tôi không ở quán, hoặc đang ở nước ngoài?", "Có mạng là xem được trên điện thoại. Đây là trang web nên không phải cài app."],
-      ["Mất mạng thì sao?", "Phần mềm cần có mạng. Wi-Fi hỏng thì bật 4G của điện thoại là vào lại được."],
-      ["Sao bên mình có số của quán tôi?", "Từ thông tin quán đăng công khai trên Google Maps, trang web của quán hoặc Trang Vàng. Không muốn nhận tin nữa thì nhắn “DỪNG”, chúng tôi xóa số và không liên hệ lại."]
+      ["Không ở quán, hoặc quán mất mạng?", "Phần mềm cần có mạng. Ở đâu có mạng cũng xem được trên điện thoại, không phải cài app. Wi-Fi ở quán hỏng thì bật 4G là vào lại được."]
     ]
   },
 
   final: {
-    h2: "Ghi một dòng, chúng tôi trả lời",
-    // {ktv} {room} 자리에 숫자 칸이 들어간다. keep 안에서는 줄이 갈라지지 않는다
-    line: "Quán tôi có <span class=\"keep\">{ktv} KTV</span> <span class=\"keep\">và {room} phòng.</span>",
+    h2: "Hỏi giá bằng một dòng",
+    // site.config.json의 price가 비어 있을 때의 첫 문장
+    noPrice: "Sửa hai con số cho đúng quán, rồi gửi.",
+    // 화면에 보이는 문장이 그대로 복사된다. {ktv} {room} 자리에 숫자 칸이, {shop} 자리에 가게 이름이 들어간다
+    message: "Chào {brand}, quán{shop} có <span class=\"keep\">{ktv} KTV</span> và <span class=\"keep\">{room} phòng.</span> <span class=\"keep\">Tôi muốn hỏi giá.</span>",
+    shopFallback: " tôi",
     ktvLabel: "Số KTV",
     roomLabel: "Số phòng",
     less: "Bớt",
     more: "Thêm",
-    message: "Chào {brand}, quán{shop} có {ktv} KTV và {room} phòng. Tôi muốn hỏi giá.",
-    shopFallback: " tôi",
+    how: "Bấm là tin nhắn được chép sẵn. Zalo mở ra thì dán vào rồi gửi.",
     sendZalo: "Gửi qua Zalo",
     sendSms: "Gửi SMS",
     sendMail: "Gửi email",
     call: "Gọi {phone}",
     copy: "Chép tin nhắn",
-    copied: "Đã chép tin nhắn. Mở Zalo rồi dán vào là xong.",
+    copied: "Đã chép tin nhắn. Dán vào Zalo hoặc SMS rồi gửi là xong.",
     copyFail: "Máy không cho chép tự động. Anh/chị chép dòng này giúp nhé: ",
     mailSubject: "Hỏi về phần mềm quản lý quán massage",
-    tonight: "Chưa cần quyết định hôm nay. Tối nay thử hỏi từng KTV làm được mấy tua, rồi so với sổ."
+    start: {
+      h3: "Gửi xong thì sao?",
+      steps: ["Chúng tôi gửi báo giá.", "Đồng ý thì gửi bảng giá của quán, chúng tôi nhập sẵn vào phần mềm.", "Tuần đầu vẫn giữ sổ giấy bên cạnh. Khớp rồi hãy bỏ sổ."]
+    }
   },
 
-  foot: {
-    about: "Phần mềm quản lý quán massage"
-  }
+  tonight: {
+    // null은 사장이 오늘 밤 채울 빈칸이다. blank는 읽어 주는 프로그램이 그 자리에서 읽는 말이다
+    claim: [["KTV nói ", null, " tua"], ["Sổ ghi ", null, " tua"]],
+    blank: "mấy",
+    p: "Chưa cần quyết định hôm nay. Tối nay hỏi từng KTV được mấy tua, rồi so với sổ."
+  },
+
+  foot: { about: "Phần mềm quản lý quán massage" }
 };
